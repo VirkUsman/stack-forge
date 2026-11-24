@@ -1,0 +1,5 @@
+bucket       = "your-state-bucket"
+key          = "stack-forge/dev/terraform.tfstate"
+region       = "eu-west-1"
+use_lockfile = true
+encrypt      = true
