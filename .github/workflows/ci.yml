@@ -1,0 +1,29 @@
+name: ci
+on:
+  push:
+  pull_request:
+jobs:
+  terraform:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.12.2
+          terraform_wrapper: false
+      - uses: terraform-linters/setup-tflint@v4
+        with:
+          tflint_version: v0.54.0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: fmt
+        run: make fmt
+      - name: validate
+        run: make validate
+      - name: tflint
+        run: make lint
+      - name: terraform test
+        run: make test
+      - name: plan checker tests
+        run: make plan-check-test
