@@ -64,7 +64,7 @@ run "dev_database_is_still_private_and_encrypted" {
   command = plan
 
   assert {
-    condition     = module.database.aws_db_instance.this.publicly_accessible == false && module.database.aws_db_instance.this.storage_encrypted == true
+    condition     = module.database.settings.publicly_accessible == false && module.database.settings.storage_encrypted == true
     error_message = "dev is not allowed to cut corners on exposure or encryption"
   }
 }
@@ -73,7 +73,7 @@ run "dev_has_no_multi_az_and_one_task" {
   command = plan
 
   assert {
-    condition     = module.database.aws_db_instance.this.multi_az == false && module.service.aws_ecs_service.this.desired_count == 1
+    condition     = module.database.settings.multi_az == false && module.service.desired_count == 1
     error_message = "dev should be the cheap shape"
   }
 }
@@ -82,7 +82,7 @@ run "dev_bucket_is_still_not_public" {
   command = plan
 
   assert {
-    condition     = module.storage.aws_s3_bucket_public_access_block.this.block_public_acls && module.storage.aws_s3_bucket_public_access_block.this.restrict_public_buckets
+    condition     = module.storage.public_access_blocked
     error_message = "the dev bucket must block public access"
   }
 }

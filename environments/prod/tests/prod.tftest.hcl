@@ -51,17 +51,17 @@ run "prod_database_is_multi_az_protected_and_backed_up" {
   command = plan
 
   assert {
-    condition     = module.database.aws_db_instance.this.multi_az == true
+    condition     = module.database.settings.multi_az == true
     error_message = "prod must have multi-AZ"
   }
 
   assert {
-    condition     = module.database.aws_db_instance.this.deletion_protection == true && module.database.aws_db_instance.this.skip_final_snapshot == false
+    condition     = module.database.settings.deletion_protection == true && module.database.settings.skip_final_snapshot == false
     error_message = "prod keeps deletion protection and a final snapshot"
   }
 
   assert {
-    condition     = module.database.aws_db_instance.this.backup_retention_period >= 7
+    condition     = module.database.settings.backup_retention_days >= 7
     error_message = "prod keeps at least a week of backups"
   }
 }
@@ -70,7 +70,7 @@ run "prod_database_is_not_publicly_accessible" {
   command = plan
 
   assert {
-    condition     = module.database.aws_db_instance.this.publicly_accessible == false
+    condition     = module.database.settings.publicly_accessible == false
     error_message = "RDS must not be publicly accessible"
   }
 }
@@ -79,12 +79,12 @@ run "prod_survives_losing_a_zone" {
   command = plan
 
   assert {
-    condition     = length(module.network.aws_nat_gateway.this) == 3
+    condition     = module.network.nat_gateway_count == 3
     error_message = "prod has one NAT gateway per zone"
   }
 
   assert {
-    condition     = module.service.aws_ecs_service.this.desired_count >= 2
+    condition     = module.service.desired_count >= 2
     error_message = "prod runs at least two tasks"
   }
 }
@@ -93,12 +93,12 @@ run "prod_terminates_tls_and_keeps_the_bucket" {
   command = plan
 
   assert {
-    condition     = length(module.service.aws_lb_listener.https) == 1
+    condition     = module.service.https_enabled
     error_message = "prod serves HTTPS"
   }
 
   assert {
-    condition     = module.storage.aws_s3_bucket.this.force_destroy == false
+    condition     = module.storage.force_destroy == false
     error_message = "prod bucket must not be force destroyable"
   }
 }

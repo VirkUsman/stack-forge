@@ -12,3 +12,8 @@ output "private_subnet_ids" {
   description = "Private subnet IDs, one per zone. Tasks and the database live here."
   value       = aws_subnet.private[*].id
 }
+
+output "nat_gateway_count" {
+  description = "Number of NAT gateways. One per zone means one zone can fail without cutting egress."
+  value       = length(aws_nat_gateway.this)
+}

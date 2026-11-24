@@ -17,3 +17,13 @@ output "service_name" {
   description = "ECS service name."
   value       = aws_ecs_service.this.name
 }
+
+output "desired_count" {
+  description = "Number of tasks the service keeps running."
+  value       = aws_ecs_service.this.desired_count
+}
+
+output "https_enabled" {
+  description = "True when the load balancer has an HTTPS listener."
+  value       = length(aws_lb_listener.https) == 1
+}
