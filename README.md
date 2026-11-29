@@ -1,7 +1,5 @@
 # stack-forge
 
-_Built with AI assistance._
-
 Terraform for a small AWS service: a VPC, an ECS Fargate service behind an
 application load balancer, a Postgres database on RDS, an S3 bucket, and IAM
 roles that name the resources they touch. Four modules, two environments (dev
